@@ -1,4 +1,5 @@
 import AccessibilityClient
+import Combine
 import ComposableArchitecture
 import EventHandlerClient
 import SwiftUI
@@ -70,6 +71,7 @@ public struct UserInterface {
     case permissionsError
     case checkForPermissions
     case permissionErrorAppeared
+    case eventHandlerStopped
   }
 
   @Dependency(\.accessibilityClient) var accessibilityClient
@@ -90,8 +92,23 @@ public struct UserInterface {
             for await _ in accessibilityClient.permissionMayHaveChanged() {
               await send(.checkForPermissions)
             }
+          },
+          .run { @MainActor [eventHandlerClient] send in
+            // Skip the current value, which is sent as soon as this subscribes.
+            for await isEnabled in eventHandlerClient.isEnabled().eraseToAnyPublisher().values.dropFirst() where !isEnabled {
+              send(.eventHandlerStopped)
+            }
           }
         )
+
+      case .eventHandlerStopped:
+        // The event handler can stop by itself, such as when it loses Accessibility permission
+        // (#53). If it wasn't stopped on purpose, show it as stopped and find out why.
+        guard state.isRunning else {
+          return .none
+        }
+        state.isRunning = false
+        return .send(.checkForPermissions)
 
       case .checkForPermissions:
         // A quick, synchronous read, so the state is right as soon as this action is handled.

@@ -30,7 +30,13 @@ public struct MenuBarContent: View {
         "Enable One-Handed Typing",
         isOn: $store.mode.isRunning.sending(\.changeObservingState)
       )
-    case .noAccessibilityPermission:
+    case .noAccessibilityPermission(.permissionError):
+      // Permission was denied or revoked, so this isn't first-time setup.
+      Button("Fix Accessibility Access…", systemImage: "exclamationmark.triangle", action: showMainWindow)
+        // Menus hide label icons by default.
+        .labelStyle(.titleAndIcon)
+    case .noAccessibilityPermission(.hasNotPromptedYet),
+         .noAccessibilityPermission(.awaitingUser):
       Button("Set Up One-Handed Typing…", action: showMainWindow)
     }
 

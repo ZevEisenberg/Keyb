@@ -3,6 +3,7 @@ import AppKit
 @preconcurrency import ApplicationServices.HIServices
 import AsyncAlgorithms
 import Dependencies
+import EventHandler
 import Foundation
 import os.log
 
@@ -13,8 +14,11 @@ extension AccessibilityClient: DependencyKey {
     .init(
       isCurrentlyTrusted: {
         let promptFlag = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as NSString
-        let result = AXIsProcessTrustedWithOptions([promptFlag: false] as CFDictionary)
-        return result
+        // This result is cached, and stays `true` after Keyb is removed from the Accessibility
+        // list (#53), so double-check a `true` by creating an event tap, which isn't cached.
+        // Don't create one when this is `false`, because that can show the system prompt.
+        return AXIsProcessTrustedWithOptions([promptFlag: false] as CFDictionary)
+          && EventHandler.canCreateEventTap()
       },
       requestAccess: {
         let promptFlag = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as NSString

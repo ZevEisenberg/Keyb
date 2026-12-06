@@ -46,6 +46,7 @@ let package = Package(
       dependencies: [
         .accessibilityClient,
         .asyncAlgorithms,
+        .eventHandler,
       ]
     ),
     .target(
