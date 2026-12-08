@@ -14,6 +14,8 @@ struct EnableDisableView: View {
       }
       Text("Hold the space bar to mirror the keyboard horizontally. This allows you to type with one hand. Every time you would use the other hand, instead hold the spacebar and use the equivalent finger.")
         .fixedSize(horizontal: false, vertical: true)
+      Toggle("Launch Keyb at login", isOn: $store.launchesAtLogin.sending(\.setLaunchesAtLogin))
+        .padding(.top)
     }
   }
 }
@@ -26,6 +28,7 @@ struct EnableDisableView: View {
     ) {
       $0.accessibilityClient = .accessibilityIsNotGranted
       $0.eventHandlerClient = .noop(enabled: false)
+      $0.launchAtLoginClient = .noop(launchesAtLogin: false)
       $0.mainQueue = .immediate
     }
   )

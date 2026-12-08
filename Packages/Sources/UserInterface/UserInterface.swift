@@ -2,6 +2,7 @@ import AccessibilityClient
 import Combine
 import ComposableArchitecture
 import EventHandlerClient
+import LaunchAtLoginClient
 import SwiftUI
 
 @Reducer
@@ -40,6 +41,9 @@ public struct UserInterface {
 
     public var mode: Mode
 
+    /// Whether Keyb opens automatically when the user logs in.
+    public var launchesAtLogin = false
+
     /// Whether the user has ever been asked for, or has granted, Accessibility permission. Lets
     /// a missing permission be shown as denied or revoked rather than as first-time setup.
     @Shared(.hasPromptedForAccessibility)
@@ -72,10 +76,13 @@ public struct UserInterface {
     case checkForPermissions
     case permissionErrorAppeared
     case eventHandlerStopped
+    case setLaunchesAtLogin(Bool)
+    case refreshLaunchesAtLogin
   }
 
   @Dependency(\.accessibilityClient) var accessibilityClient
   @Dependency(\.eventHandlerClient) var eventHandlerClient
+  @Dependency(\.launchAtLoginClient) var launchAtLoginClient
   @Dependency(\.mainQueue) var mainQueue
 
   public init() {}
@@ -86,7 +93,13 @@ public struct UserInterface {
 
       switch action {
       case .task:
+        state.launchesAtLogin = launchAtLoginClient.launchesAtLogin()
         return .merge(
+          .run { [launchAtLoginClient] send in
+            for await _ in launchAtLoginClient.statusMayHaveChanged() {
+              await send(.refreshLaunchesAtLogin)
+            }
+          },
           .send(.checkForPermissions),
           .run { [accessibilityClient] send in
             for await _ in accessibilityClient.permissionMayHaveChanged() {
@@ -205,6 +218,19 @@ public struct UserInterface {
       case .permissionsError:
         state.mode = .noAccessibilityPermission(.permissionError)
         return .none
+
+      case .setLaunchesAtLogin(let launchesAtLogin):
+        // Optimistically show the new value so the toggle responds immediately.
+        // refreshLaunchesAtLogin corrects this if it didn't take.
+        state.launchesAtLogin = launchesAtLogin
+        return .run { [launchAtLoginClient] send in
+          launchAtLoginClient.setLaunchesAtLogin(launchesAtLogin)
+          await send(.refreshLaunchesAtLogin)
+        }
+
+      case .refreshLaunchesAtLogin:
+        state.launchesAtLogin = launchAtLoginClient.launchesAtLogin()
+        return .none
       }
     }
   }
@@ -255,6 +281,7 @@ public struct UserInterfaceView: View {
     ) {
       $0.accessibilityClient = .accessibilityIsEnabled
       $0.eventHandlerClient = .noop(enabled: false)
+      $0.launchAtLoginClient = .noop(launchesAtLogin: false)
       $0.mainQueue = .immediate
     }
   )
@@ -268,6 +295,7 @@ public struct UserInterfaceView: View {
     ) {
       $0.accessibilityClient = .accessibilityIsEnabled
       $0.eventHandlerClient = .noop(enabled: true)
+      $0.launchAtLoginClient = .noop(launchesAtLogin: false)
       $0.mainQueue = .immediate
     }
   )
@@ -281,6 +309,7 @@ public struct UserInterfaceView: View {
     ) {
       $0.accessibilityClient = .accessibilityIsNotGranted
       $0.eventHandlerClient = .noop(enabled: true)
+      $0.launchAtLoginClient = .noop(launchesAtLogin: false)
       $0.mainQueue = .immediate
     }
   )
@@ -294,6 +323,7 @@ public struct UserInterfaceView: View {
     ) {
       $0.accessibilityClient = .accessibilityIsNotGranted
       $0.eventHandlerClient = .noop(enabled: true)
+      $0.launchAtLoginClient = .noop(launchesAtLogin: false)
       $0.mainQueue = .immediate
     }
   )

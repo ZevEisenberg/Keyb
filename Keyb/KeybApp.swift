@@ -3,6 +3,7 @@ import AccessibilityClientLive
 import ComposableArchitecture
 import EventHandler
 import EventHandlerClientLive
+import LaunchAtLoginClientLive
 import SwiftUI
 import UserInterface
 

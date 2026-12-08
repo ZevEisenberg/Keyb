@@ -40,6 +40,8 @@ public struct MenuBarContent: View {
       Button("Set Up One-Handed Typing…", action: showMainWindow)
     }
 
+    Toggle("Launch at Login", isOn: $store.launchesAtLogin.sending(\.setLaunchesAtLogin))
+
     Divider()
 
     Button("Show Keyb Window", action: showMainWindow)

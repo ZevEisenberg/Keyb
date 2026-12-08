@@ -10,6 +10,7 @@
 		7A1705C626E45DCE0009643F /* EventHandlerClientLive in Frameworks */ = {isa = PBXBuildFile; productRef = 7A1705C526E45DCE0009643F /* EventHandlerClientLive */; };
 		7AB2E51826E456250044665E /* UserInterface in Frameworks */ = {isa = PBXBuildFile; productRef = 7AB2E51726E456250044665E /* UserInterface */; };
 		7AB2E51A26E457C50044665E /* AccessibilityClientLive in Frameworks */ = {isa = PBXBuildFile; productRef = 7AB2E51926E457C50044665E /* AccessibilityClientLive */; };
+		7AC0DE0226F0000000000001 /* LaunchAtLoginClientLive in Frameworks */ = {isa = PBXBuildFile; productRef = 7AC0DE0126F0000000000001 /* LaunchAtLoginClientLive */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 				7AB2E51A26E457C50044665E /* AccessibilityClientLive in Frameworks */,
 				7A1705C626E45DCE0009643F /* EventHandlerClientLive in Frameworks */,
 				7AB2E51826E456250044665E /* UserInterface in Frameworks */,
+				7AC0DE0226F0000000000001 /* LaunchAtLoginClientLive in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,6 +96,7 @@
 				7AB2E51726E456250044665E /* UserInterface */,
 				7AB2E51926E457C50044665E /* AccessibilityClientLive */,
 				7A1705C526E45DCE0009643F /* EventHandlerClientLive */,
+				7AC0DE0126F0000000000001 /* LaunchAtLoginClientLive */,
 			);
 			productName = Keyb;
 			productReference = CD3978AE24AD1FE100BFCB0D /* Keyb.app */;
@@ -403,6 +406,10 @@
 		7AB2E51926E457C50044665E /* AccessibilityClientLive */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AccessibilityClientLive;
+		};
+		7AC0DE0126F0000000000001 /* LaunchAtLoginClientLive */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LaunchAtLoginClientLive;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

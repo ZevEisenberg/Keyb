@@ -5,12 +5,14 @@ import DependenciesTestSupport
 import Dispatch
 import EventHandlerClient
 import Foundation
+import LaunchAtLoginClient
 import Testing
 import UserInterface
 
 /// `.dependencies` gives each test, and each repetition of it, fresh dependencies such as app storage.
+/// Launch at login is off and never changes unless a test overrides it.
 @MainActor
-@Suite(.dependencies)
+@Suite(.dependencies { $0.launchAtLoginClient = .noop(launchesAtLogin: false) })
 struct UserInterfaceTests {
   /// App storage for a user who granted permission in an earlier session.
   static var previouslyGrantedStorage: UserDefaults {
@@ -315,5 +317,97 @@ struct UserInterfaceTests {
     await store.send(.permissionErrorAppeared)
     await store.finish()
     #expect(didRequestAccess.value)
+  }
+
+  @Test
+  func launchReadsLaunchesAtLogin() async {
+    let store = TestStore(initialState: .init(mode: .unknown), reducer: UserInterface.init) {
+      $0.accessibilityClient = .accessibilityIsNotGranted
+      $0.eventHandlerClient.isEnabled = { Empty() }
+      $0.launchAtLoginClient = .noop(launchesAtLogin: true)
+    }
+
+    await store.send(.task) {
+      $0.launchesAtLogin = true
+    }
+    await store.receive(\.checkForPermissions)
+    await store.receive(\.permissionChanged, false) {
+      $0.mode = .noAccessibilityPermission(.hasNotPromptedYet)
+    }
+  }
+
+  @Test
+  func turnLaunchAtLoginOnAndOff() async {
+    let launchesAtLogin = LockIsolated(false)
+
+    let store = TestStore(
+      initialState: .init(mode: .hasAccessibilityPermission(isRunning: false)),
+      reducer: UserInterface.init
+    ) {
+      $0.launchAtLoginClient.launchesAtLogin = { launchesAtLogin.value }
+      $0.launchAtLoginClient.setLaunchesAtLogin = { launchesAtLogin.setValue($0) }
+    }
+
+    await store.send(\.setLaunchesAtLogin, true) {
+      $0.launchesAtLogin = true
+    }
+    await store.receive(\.refreshLaunchesAtLogin)
+    #expect(launchesAtLogin.value)
+
+    await store.send(\.setLaunchesAtLogin, false) {
+      $0.launchesAtLogin = false
+    }
+    await store.receive(\.refreshLaunchesAtLogin)
+    #expect(!launchesAtLogin.value)
+  }
+
+  /// If registering fails, the toggle goes back to off.
+  @Test
+  func launchAtLoginFailsToTurnOn() async {
+    let didTryToSet = LockIsolated(false)
+
+    let store = TestStore(
+      initialState: .init(mode: .hasAccessibilityPermission(isRunning: false)),
+      reducer: UserInterface.init
+    ) {
+      $0.launchAtLoginClient.launchesAtLogin = { false }
+      $0.launchAtLoginClient.setLaunchesAtLogin = { _ in didTryToSet.setValue(true) }
+    }
+
+    await store.send(\.setLaunchesAtLogin, true) {
+      $0.launchesAtLogin = true
+    }
+    await store.receive(\.refreshLaunchesAtLogin) {
+      $0.launchesAtLogin = false
+    }
+    #expect(didTryToSet.value)
+  }
+
+  /// The user can change the setting in System Settings while Keyb is running.
+  @Test
+  func launchAtLoginChangedElsewhere() async {
+    let launchesAtLogin = LockIsolated(false)
+    let (changes, changesContinuation) = AsyncStream<Void>.makeStream()
+
+    let store = TestStore(initialState: .init(mode: .unknown), reducer: UserInterface.init) {
+      $0.accessibilityClient = .accessibilityIsNotGranted
+      $0.eventHandlerClient.isEnabled = { Empty() }
+      $0.launchAtLoginClient.launchesAtLogin = { launchesAtLogin.value }
+      $0.launchAtLoginClient.statusMayHaveChanged = { changes }
+    }
+
+    let task = await store.send(.task)
+    await store.receive(\.checkForPermissions)
+    await store.receive(\.permissionChanged, false) {
+      $0.mode = .noAccessibilityPermission(.hasNotPromptedYet)
+    }
+
+    launchesAtLogin.setValue(true)
+    changesContinuation.yield()
+    await store.receive(\.refreshLaunchesAtLogin) {
+      $0.launchesAtLogin = true
+    }
+
+    await task.cancel()
   }
 }

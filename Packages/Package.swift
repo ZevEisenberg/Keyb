@@ -16,6 +16,8 @@ let package = Package(
     .singleTargetLibrary("EventHandlerClientLive"),
     .singleTargetLibrary("HumanReadable"),
     .singleTargetLibrary("KeyProcessor"),
+    .singleTargetLibrary("LaunchAtLoginClient"),
+    .singleTargetLibrary("LaunchAtLoginClientLive"),
     .singleTargetLibrary("UserInterface"),
   ],
   dependencies: [
@@ -80,12 +82,27 @@ let package = Package(
       ]
     ),
     .target(
+      name: "LaunchAtLoginClient",
+      dependencies: [
+        .composableArchitecture,
+        .dependenciesMacros,
+      ]
+    ),
+    .target(
+      name: "LaunchAtLoginClientLive",
+      dependencies: [
+        .asyncAlgorithms,
+        .launchAtLoginClient,
+      ]
+    ),
+    .target(
       name: "UserInterface",
       dependencies: [
         .accessibilityClient,
         .composableArchitecture,
         .eventHandlerClient,
         .keyProcessor,
+        .launchAtLoginClient,
       ]
     ),
     .testTarget(
@@ -119,6 +136,7 @@ extension Target.Dependency {
   static let eventHandlerClient: Self = "EventHandlerClient"
   static let humanReadable: Self = "HumanReadable"
   static let keyProcessor: Self = "KeyProcessor"
+  static let launchAtLoginClient: Self = "LaunchAtLoginClient"
   static let userInterface: Self = "UserInterface"
 }
 
