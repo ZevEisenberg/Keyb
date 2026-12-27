@@ -68,16 +68,20 @@ function maybeEcho() {
 }
 
 function latestTag() {
-    # -s option for curl is to be silent (no progress meter or error messages)
-    # -r option for jq is to output raw strings without quotes
-    curl -s https://api.github.com/repos/$1/releases/latest | jq -r '.tag_name'
+    # curl: -f fails on HTTP errors, -sS hides progress but not errors, -L follows redirects (renamed repos)
+    # jq: -e fails if the tag is missing or null, -r outputs raw strings without quotes
+    curl -fsSL "https://api.github.com/repos/$1/releases/latest" | jq -er '.tag_name'
 }
 
 function updateToLatest() {
   # safe to assume
   scriptPath="$(git rev-parse --show-toplevel)/Scripts"
-  latestTag nicklockwood/SwiftFormat > "$scriptPath/swiftformat-version"
-  latestTag realm/SwiftLint > "$scriptPath/swiftlint-version"
+  # Fetch both before writing either, so a failed lookup can't clobber a pinned version.
+  local swiftformatTag swiftlintTag
+  swiftformatTag=$(latestTag swiftformat/SwiftFormat)
+  swiftlintTag=$(latestTag realm/SwiftLint)
+  echo "$swiftformatTag" > "$scriptPath/swiftformat-version"
+  echo "$swiftlintTag" > "$scriptPath/swiftlint-version"
 }
 
 if [ "$1" == "update" ]; then
@@ -94,9 +98,9 @@ swiftlintPath="$scriptPath/.bin/swiftlint"
 availableUpdates=$(mktemp /tmp/lint-available-updates.XXXXXX)
 
 function checkForUpdates() {
-  if latestSwiftformatVersion=$(latestTag nicklockwood/SwiftFormat); then
+  if latestSwiftformatVersion=$(latestTag swiftformat/SwiftFormat); then
     if [ "$latestSwiftformatVersion" != "$expectedSwiftformatVersion" ]; then
-      echoWarning "There is a new SwiftFormat available: $latestSwiftformatVersion. Consider running \"Scripts/_lint.sh update\" or manually updating Scripts/swiftformat-version.\nChange log: https://github.com/nicklockwood/SwiftFormat/releases." >> "$availableUpdates"
+      echoWarning "There is a new SwiftFormat available: $latestSwiftformatVersion. Consider running \"Scripts/_lint.sh update\" or manually updating Scripts/swiftformat-version.\nChange log: https://github.com/swiftformat/SwiftFormat/releases." >> "$availableUpdates"
     fi
   fi
 
@@ -111,7 +115,7 @@ function installSwiftformat() {
   echoWarning "Installing swiftformat $expectedSwiftformatVersion..."
   downloadPath="${TMPDIR}$(uuidgen)"
   mkdir -p "$downloadPath/swiftformat/swiftformat"
-  curl -s -o "$downloadPath"/swiftformat/swiftformat.zip -L "https://github.com/nicklockwood/SwiftFormat/releases/download/$expectedSwiftformatVersion/swiftformat.zip"
+  curl -s -o "$downloadPath"/swiftformat/swiftformat.zip -L "https://github.com/swiftformat/SwiftFormat/releases/download/$expectedSwiftformatVersion/swiftformat.zip"
   unzip -q "$downloadPath"/swiftformat/swiftformat.zip -d "$downloadPath"/swiftformat/swiftformat
   mv -f "$downloadPath"/swiftformat/swiftformat/swiftformat "$swiftformatPath"
 }
