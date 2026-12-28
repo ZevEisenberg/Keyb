@@ -50,7 +50,7 @@ struct UserInterfaceTests {
       $0.mainQueue = mainQueue.eraseToAnyScheduler()
     }
 
-    await store.send(\.checkForPermissions)
+    await store.send(.checkForPermissions)
     await store.receive(\.permissionChanged, false)
 
     await mainQueue.advance(by: 5)
@@ -60,12 +60,12 @@ struct UserInterfaceTests {
     // User grants permission. Doesn't really affect the test. Mostly here as documentation.
     currentlyTrusted.setValue(true)
 
-    await store.send(\.permissionChanged, true) {
+    await store.send(.permissionChanged(hasAccessibilityPermission: true)) {
       $0.mode = .hasAccessibilityPermission(isRunning: false)
       $0.$hasPromptedForAccessibility.withLock { $0 = true }
     }
 
-    await store.send(\.changeObservingState, true) {
+    await store.send(.changeObservingState(observing: true)) {
       $0.mode = .hasAccessibilityPermission(isRunning: true)
     }
 
@@ -73,7 +73,7 @@ struct UserInterfaceTests {
 
     #expect(eventHandlerIsRunning.value)
 
-    await store.send(\.changeObservingState, false) {
+    await store.send(.changeObservingState(observing: false)) {
       $0.mode = .hasAccessibilityPermission(isRunning: false)
     }
 
@@ -106,12 +106,12 @@ struct UserInterfaceTests {
       $0.mainQueue = mainQueue.eraseToAnyScheduler()
     }
 
-    await store.send(\.checkForPermissions)
+    await store.send(.checkForPermissions)
     await store.receive(\.permissionChanged, true)
 
     await mainQueue.advance(by: 5)
 
-    await store.send(\.changeObservingState, true) {
+    await store.send(.changeObservingState(observing: true)) {
       $0.mode = .hasAccessibilityPermission(isRunning: true)
     }
 
@@ -119,7 +119,7 @@ struct UserInterfaceTests {
 
     #expect(eventHandlerIsRunning.value)
 
-    await store.send(\.changeObservingState, false) {
+    await store.send(.changeObservingState(observing: false)) {
       $0.mode = .hasAccessibilityPermission(isRunning: false)
     }
 
@@ -348,13 +348,13 @@ struct UserInterfaceTests {
       $0.launchAtLoginClient.setLaunchesAtLogin = { launchesAtLogin.setValue($0) }
     }
 
-    await store.send(\.setLaunchesAtLogin, true) {
+    await store.send(.setLaunchesAtLogin(true)) {
       $0.launchesAtLogin = true
     }
     await store.receive(\.refreshLaunchesAtLogin)
     #expect(launchesAtLogin.value)
 
-    await store.send(\.setLaunchesAtLogin, false) {
+    await store.send(.setLaunchesAtLogin(false)) {
       $0.launchesAtLogin = false
     }
     await store.receive(\.refreshLaunchesAtLogin)
@@ -374,7 +374,7 @@ struct UserInterfaceTests {
       $0.launchAtLoginClient.setLaunchesAtLogin = { _ in didTryToSet.setValue(true) }
     }
 
-    await store.send(\.setLaunchesAtLogin, true) {
+    await store.send(.setLaunchesAtLogin(true)) {
       $0.launchesAtLogin = true
     }
     await store.receive(\.refreshLaunchesAtLogin) {

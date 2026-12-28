@@ -27,7 +27,7 @@ let package = Package(
     ),
     .package(
       url: "https://github.com/pointfreeco/swift-composable-architecture",
-      exact: "1.26.2",
+      exact: "1.27.1",
       traits: ["ComposableArchitecture2Deprecations"]
     ),
     .package(
