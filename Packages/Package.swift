@@ -103,6 +103,9 @@ let package = Package(
         .eventHandlerClient,
         .keyProcessor,
         .launchAtLoginClient,
+      ],
+      resources: [
+        .process("Resources"),
       ]
     ),
     .testTarget(

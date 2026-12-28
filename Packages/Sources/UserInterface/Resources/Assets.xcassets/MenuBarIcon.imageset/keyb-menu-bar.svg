@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 22 17" width="22" height="17">
+   <rect x="12" y="7" width="3" height="3" rx=".5" fill="#000000"/>
+   <rect x="9" y="3" width="2" height="3" rx=".5" fill="#000000"/>
+   <rect x="13" y="3" width="2" height="3" rx=".5" fill="#000000"/>
+   <path d="M 3.5 11 H 7.5 C 7.776 11 8 11.224 8 11.5 V 13.5 C 8 13.776 7.776 14 7.5 14 H 4 C 3.448 14 3 13.552 3 13 V 11.5 C 3 11.224 3.224 11 3.5 11 Z" fill="#000000"/>
+   <rect x="3" y="7" width="3" height="3" rx=".5" fill="#000000"/>
+   <rect x="7" y="7" width="2" height="3" rx=".5" fill="#000000"/>
+   <path d="M 16.5 3 H 18 C 18.552 3 19 3.448 19 4 V 5.5 C 19 5.776 18.776 6 18.5 6 H 16.5 C 16.224 6 16 5.776 16 5.5 V 3.5 C 16 3.224 16.224 3 16.5 3 Z" fill="#000000"/>
+   <path d="M 10.5 11 H 18.5 C 18.776 11 19 11.224 19 11.5 V 13 C 19 13.552 18.552 14 18 14 H 10.5 C 10.224 14 10 13.776 10 13.5 V 11.5 C 10 11.224 10.224 11 10.5 11 Z" fill="#000000"/>
+   <rect x="6" y="3" width="2" height="3" rx=".5" fill="#000000"/>
+   <path d="M 4 3 H 4.5 C 4.776 3 5 3.224 5 3.5 V 5.5 C 5 5.776 4.776 6 4.5 6 H 3.5 C 3.224 6 3 5.776 3 5.5 V 4 C 3 3.448 3.448 3 4 3 Z" fill="#000000"/>
+   <rect x="16" y="7" width="3" height="3" rx=".5" fill="#000000"/>
+   <path d="M 11.5 1.5 H 3.5 C 2.395 1.5 1.5 2.395 1.5 3.5 V 13.5 C 1.5 14.605 2.395 15.5 3.5 15.5 H 5.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M 9.5 15.5 H 18.5 C 19.605 15.5 20.5 14.605 20.5 13.5 V 3.5 C 20.5 2.395 19.605 1.5 18.5 1.5 H 15.5" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

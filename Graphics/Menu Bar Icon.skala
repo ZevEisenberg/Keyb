@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skala xmlns="https://bjango.com/skala" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://bjango.com/skala/schema/skala.xsd">
+  <document>
+    <version>1.3.2</version>
+    <size>22 22</size>
+    <userNoteList>
+      <userNote>
+        <name>skala.lastPageOpened</name>
+        <content><![CDATA[0]]></content>
+      </userNote>
+      <userNote>
+        <name>skala.snapping</name>
+        <content><![CDATA[3]]></content>
+      </userNote>
+      <userNote>
+        <name>skala.scale</name>
+        <content><![CDATA[9]]></content>
+      </userNote>
+    </userNoteList>
+    <materialList>
+      <material id="13466EAE667D9EBF">
+        <name>Material</name>
+        <layerList>
+          <layer id="4B5A4300E62900AB">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>1 1 1 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="856AC245223C4144">
+        <name>Material</name>
+        <layerList>
+          <layer id="11C739FBB6482B77">
+            <name>Color</name>
+            <masking>
+              <type>Stroke</type>
+              <thickness>1</thickness>
+            </masking>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="7B58EB3789136FDC">
+        <name>Material</name>
+        <layerList>
+          <layer id="70DE6ACBFDA15D3">
+            <name>Color</name>
+            <masking>
+              <type>Stroke</type>
+              <thickness>1</thickness>
+            </masking>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="914E8470CD7EED4">
+        <name>Material</name>
+        <layerList>
+          <layer id="CD893D04BA1B7D8E">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="87A29FEE7AC30CEB">
+        <name>Material</name>
+        <layerList>
+          <layer id="CDCDE7D916776D3B">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="599C36217FFF888B">
+        <name>Material</name>
+        <layerList>
+          <layer id="69D3E7D699DADF72">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="77133A54003FF1CB">
+        <name>Material</name>
+        <layerList>
+          <layer id="3953D0C554C42209">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="AA2CEB4E3C4F33C6">
+        <name>Material</name>
+        <layerList>
+          <layer id="B59A89830BFFEB04">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="DC2F80596C75D3D7">
+        <name>Material</name>
+        <layerList>
+          <layer id="5C62C6871BC26C5A">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="EABDE02755338763">
+        <name>Material</name>
+        <layerList>
+          <layer id="6E490FB9D1B356F4">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="74780F31107BD4A5">
+        <name>Material</name>
+        <layerList>
+          <layer id="2BA56369BDD613D8">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="2FF91A2919F1B292">
+        <name>Material</name>
+        <layerList>
+          <layer id="89F42BAF37D97FEF">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="BCA0FD782D0923CB">
+        <name>Material</name>
+        <layerList>
+          <layer id="1ADA79F302C1B178">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+      <material id="51B0ABF2C74406E8">
+        <name>Material</name>
+        <layerList>
+          <layer id="39AEA2D74D9106E8">
+            <name>Color</name>
+            <content xsi:type="Data.MaterialColorGenerator">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0 0 0 1</components>
+                <format>floatRGBA</format>
+              </color>
+              <noiseType>None</noiseType>
+            </content>
+          </layer>
+        </layerList>
+      </material>
+    </materialList>
+    <buildGroupList>
+      <group id="379B9DEE25A613D3">
+        <name>Export SVG</name>
+        <taskList>
+          <task>
+            <name>SVG</name>
+            <path>../Packages/Sources/UserInterface/Resources/Assets.xcassets/MenuBarIcon.imageset</path>
+            <exportOptions xsi:type="Data.BuildExportSVG">
+              <output>
+                <scale>1</scale>
+              </output>
+              <roundingPrecision>3</roundingPrecision>
+              <includeSize>1</includeSize>
+              <embedImages>1</embedImages>
+            </exportOptions>
+            <formatOptions xsi:type="Data.BuildFormatPNG">
+              <colorType>UInt8</colorType>
+              <colorFormat>RGBA</colorFormat>
+              <ditherFilter>BlueNoise</ditherFilter>
+              <alphaFilter>ClearTransparent</alphaFilter>
+              <compression>Default</compression>
+              <colorProfile>bundle://ColorProfiles/sRGB.icc</colorProfile>
+            </formatOptions>
+          </task>
+        </taskList>
+      </group>
+    </buildGroupList>
+    <pageList>
+      <page id="A14BAD091682276F">
+        <name>Page</name>
+        <building>
+          <disabled>1</disabled>
+          <buildGroupKey>379B9DEE25A613D3</buildGroupKey>
+        </building>
+        <clipping>
+          <type>Canvas</type>
+        </clipping>
+        <layerList>
+          <layer id="9112205F3E57A9EC">
+            <name>keyb-menu-bar</name>
+            <expanded>1</expanded>
+            <building>
+              <buildGroupKey>379B9DEE25A613D3</buildGroupKey>
+            </building>
+            <content xsi:type="Data.PageGroup"/>
+            <layerList>
+              <layer id="4C4D103B3C7D3CE9">
+                <name>Path</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>7B58EB3789136FDC</materialKey>
+                </content>
+                <layerList>
+                  <layer id="AE59852B27CD30D3">
+                    <name>Path</name>
+                    <transform>
+                      <scale>
+                        <x>11</x>
+                        <y>14</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>9.5</x>
+                        <y>4.5</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PagePathShape">
+                      <path>M 0 1.0000000000000002 L 1 1 1 0 0.5454545454545455 0</path>
+                      <cornerList>{1, 2}, {2, 2}</cornerList>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="D69EB593FD63795">
+                <name>Path</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>856AC245223C4144</materialKey>
+                </content>
+                <layerList>
+                  <layer id="FB4F9D09318F77AA">
+                    <name>Path</name>
+                    <transform>
+                      <scale>
+                        <x>10</x>
+                        <y>14</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>1.5</x>
+                        <y>4.5</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PagePathShape">
+                      <path>M 0.9999999999999999 0 L 0 0 0 0.9999999999999998 0.3999999999999998 0.9999999999999998</path>
+                      <cornerList>{1, 2}, {2, 2}</cornerList>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="BB5D4A13CD139D28">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>87A29FEE7AC30CEB</materialKey>
+                </content>
+                <layerList>
+                  <layer id="BF4D679577217135">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>3</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>16</x>
+                        <y>10</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="A3176BD63A5AA1E5">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>599C36217FFF888B</materialKey>
+                </content>
+                <layerList>
+                  <layer id="F7802966B2EDD005">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>2</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>3</x>
+                        <y>6</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>1</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="57FDAD13E884F8A4">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>77133A54003FF1CB</materialKey>
+                </content>
+                <layerList>
+                  <layer id="44F932C229E0DF60">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>2</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>6</x>
+                        <y>6</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="2AA183720E31C409">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>AA2CEB4E3C4F33C6</materialKey>
+                </content>
+                <layerList>
+                  <layer id="ADA771BABEFF90B8">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>9</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>10</x>
+                        <y>14</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>1</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="2F253F47DC91F324">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>DC2F80596C75D3D7</materialKey>
+                </content>
+                <layerList>
+                  <layer id="D575933E907322EE">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>3</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>16</x>
+                        <y>6</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>1</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="3FF5E303FEEFF3A4">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>EABDE02755338763</materialKey>
+                </content>
+                <layerList>
+                  <layer id="C3FDFD22E528C048">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>2</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>7</x>
+                        <y>10</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="971E03A1848C36B3">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>74780F31107BD4A5</materialKey>
+                </content>
+                <layerList>
+                  <layer id="34B7963B589F655">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>3</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>3</x>
+                        <y>10</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="7C6A4DCF21F49999">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>2FF91A2919F1B292</materialKey>
+                </content>
+                <layerList>
+                  <layer id="4744CD375254423D">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>5</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>3</x>
+                        <y>14</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>1</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="325AA818304A36F2">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>914E8470CD7EED4</materialKey>
+                </content>
+                <layerList>
+                  <layer id="1EA4FCC682E08D48">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>2</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>13</x>
+                        <y>6</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="205027DE584AB525">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>BCA0FD782D0923CB</materialKey>
+                </content>
+                <layerList>
+                  <layer id="D635E2FC63F2EF10">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>2</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>9</x>
+                        <y>6</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+              <layer id="518822C71AA398BA">
+                <name>Rectangle</name>
+                <content xsi:type="Data.PageVectorGroup">
+                  <materialKey>51B0ABF2C74406E8</materialKey>
+                </content>
+                <layerList>
+                  <layer id="557466813332C677">
+                    <name>Rectangle</name>
+                    <transform>
+                      <scale>
+                        <x>3</x>
+                        <y>3</y>
+                        <z>1</z>
+                      </scale>
+                      <translate>
+                        <x>12</x>
+                        <y>10</y>
+                      </translate>
+                    </transform>
+                    <content xsi:type="Data.PageRectangleShape">
+                      <topLeftRadius>0.5</topLeftRadius>
+                      <topRightRadius>0.5</topRightRadius>
+                      <bottomLeftRadius>0.5</bottomLeftRadius>
+                      <bottomRightRadius>0.5</bottomRightRadius>
+                    </content>
+                  </layer>
+                </layerList>
+              </layer>
+            </layerList>
+          </layer>
+          <layer id="972A905CA692A9D9">
+            <name>Grid Guide</name>
+            <locked>1</locked>
+            <content xsi:type="Data.PageGridGuide">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>0.5019999742507935 0.3420000374317169 1 1</components>
+                <format>floatRGBA</format>
+              </color>
+            </content>
+          </layer>
+          <layer id="9A5565A3BC6518E5">
+            <name>Rectangle Guide</name>
+            <locked>1</locked>
+            <transform>
+              <scale>
+                <x>16</x>
+                <y>16</y>
+                <z>1</z>
+              </scale>
+              <translate>
+                <x>3</x>
+                <y>3</y>
+              </translate>
+            </transform>
+            <content xsi:type="Data.PageRectangleGuide">
+              <color xsi:type="Data.Color">
+                <profile>sRGB</profile>
+                <components>1 0.3420000374317169 0.3420000374317169 1</components>
+                <format>floatRGBA</format>
+              </color>
+            </content>
+          </layer>
+          <layer id="9BECDA88C4C7231D">
+            <name>Rectangle</name>
+            <building>
+              <disabled>1</disabled>
+              <buildGroupKey>379B9DEE25A613D3</buildGroupKey>
+            </building>
+            <clipping>
+              <type>Canvas</type>
+            </clipping>
+            <content xsi:type="Data.PageVectorGroup">
+              <materialKey>13466EAE667D9EBF</materialKey>
+            </content>
+            <layerList>
+              <layer id="2797CC5C1CC32519">
+                <name>Rectangle</name>
+                <transform>
+                  <scale>
+                    <x>22</x>
+                    <y>22</y>
+                    <z>1</z>
+                  </scale>
+                </transform>
+                <content xsi:type="Data.PageRectangleShape"/>
+              </layer>
+            </layerList>
+          </layer>
+        </layerList>
+      </page>
+    </pageList>
+  </document>
+</skala>
