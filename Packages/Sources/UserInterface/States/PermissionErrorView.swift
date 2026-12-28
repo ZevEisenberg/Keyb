@@ -18,6 +18,7 @@ struct PermissionErrorView: View {
 
   let mode: Mode
   let store: StoreOf<UserInterface>
+  var settingsPane = PermissionSettingsPane.current
 
   var body: some View {
     VStack(alignment: .leading) {
@@ -29,14 +30,21 @@ struct PermissionErrorView: View {
 
       // No button: the system's Accessibility alert doesn't come back once the user has answered
       // it, and there's no way to tell whether it appeared, so describe the path instead.
-      // TODO: #46. This path is wrong on macOS 27.2.1, where the pane is Privacy & Security →
-      // Device Control and Data Access. Other versions are unchecked.
-      // TODO: #54. If Keyb was removed from the list, there's no switch to enable, and these steps
-      // don't help.
+      // TODO: #54. Before macOS 27.3, if Keyb was removed from the list, there's no switch to
+      // enable, and these steps don't help.
       AutoNumberingView { counter in
         Text("\(counter()). Open \(boldText("System Settings")) → \(boldText("Privacy & Security")).")
-        Text("\(counter()). Click on \(boldText("Accessibility")).")
-        Text("\(counter()). Enable the switch next to Keyb.")
+        Text("\(counter()). Click \(boldText(settingsPane.name)).")
+        switch settingsPane {
+        case .accessibility,
+             .deviceControlAndDataAccess:
+          Text("\(counter()). Enable the switch next to Keyb.")
+        case .systemAndAppProtectionOverride:
+          Text("\(counter()). If Keyb is already in the list, select it and click \(boldText("−")) to remove it.")
+          Text("\(counter()). Click \(boldText("+")) and choose Keyb.")
+          Text("\(counter()). Click \(boldText("Override System Protections")), not \(boldText("Choose Apps")).")
+          Text("\(counter()). Click \(boldText("OK")) next to each warning, then click \(boldText("Allow System & App Protection Override")).")
+        }
       }
     }
     .fixedSize(horizontal: false, vertical: true)
@@ -66,12 +74,18 @@ private extension PermissionErrorView {
 }
 
 #Preview("Problem") {
-  PermissionErrorView(
-    mode: .problem,
-    store: .init(
-      initialState: .init(mode: .noAccessibilityPermission(.permissionError)),
-      reducer: UserInterface.init
-    )
-  )
+  VStack(alignment: .leading, spacing: 30) {
+    ForEach(PermissionSettingsPane.allCases, id: \.self) { settingsPane in
+      PermissionErrorView(
+        mode: .problem,
+        store: .init(
+          initialState: .init(mode: .noAccessibilityPermission(.permissionError)),
+          reducer: UserInterface.init
+        ),
+        settingsPane: settingsPane
+      )
+    }
+  }
   .frame(width: 400)
+  .padding()
 }
