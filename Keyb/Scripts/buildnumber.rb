@@ -35,3 +35,12 @@ KEYB_BUILD_NUMBER = $(KEYB_BUILD_NUMBER_$(CONFIGURATION))
 File.open('./Keyb/Resources/xcconfig/BuildNumber.xcconfig', 'w') { |file|
   file.write(xcconfig_contents)
 }
+
+# Xcode has already read the xcconfig for this build. Give its Info.plist
+# processing step the new number directly, before the app is signed.
+unless ARGV.empty?
+  template, output = ARGV
+  number = { 'Debug' => build_number_debug, 'Release' => build_number_release }.fetch(ENV.fetch('CONFIGURATION'))
+  system('/usr/bin/plutil', '-replace', 'CFBundleVersion', '-string', number,
+         '-o', output, '--', template, exception: true)
+end

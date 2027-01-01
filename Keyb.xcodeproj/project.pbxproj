@@ -168,22 +168,25 @@
 		};
 		CD4CAA772510F53E0002D69B /* Build Number */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(SRCROOT)/Keyb/Resources/Info.plist",
 			);
 			name = "Build Number";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 				Keyb/Resources/xcconfig/BuildNumber.xcconfig,
+				"$(DERIVED_FILE_DIR)/Keyb-Info.plist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ $ENABLE_PREVIEWS == \"NO\" ]; then\n  export PATH=\"$PATH:/opt/homebrew/bin\"\n  mise x -- ruby \"$SRCROOT/Keyb/Scripts/buildnumber.rb\"\nelse\n  echo \"Skipping build number because of preview mode\"\nfi\n";
+			shellScript = "if [ \"$ENABLE_PREVIEWS\" = \"YES\" ]; then\n  cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\nelse\n  export PATH=\"$PATH:/opt/homebrew/bin\"\n  mise x -- ruby \"$SRCROOT/Keyb/Scripts/buildnumber.rb\" \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_1\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -333,7 +336,7 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 2KJHM26Y46;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = Keyb/Resources/Info.plist;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/Keyb-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -359,7 +362,7 @@
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 2KJHM26Y46;
 				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = Keyb/Resources/Info.plist;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/Keyb-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
